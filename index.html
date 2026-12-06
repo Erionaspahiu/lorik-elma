@@ -65,15 +65,18 @@ body{display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,se
 
 /* butterfly */
 .bf{position:absolute;left:50%;top:15cqh;width:calc(var(--u)*50);aspect-ratio:200/140;transform:translate(-50%,-50%);opacity:0;z-index:3;pointer-events:none}
-.bf.go{animation:fly 3.4s cubic-bezier(.45,0,.25,1) forwards}
+.bf.go{animation:fly 6.2s cubic-bezier(.45,0,.4,1) forwards}
+.bf.done{display:none}
 @keyframes fly{
   0%{top:54cqh;opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(-14deg);filter:blur(3px)}
-  18%{opacity:1}
-  35%{top:52cqh;transform:translate(-50%,-50%) scale(1.45) rotate(-6deg);filter:blur(.6px)}
-  70%{top:26cqh;transform:translate(-46%,-50%) scale(1.1) rotate(5deg);filter:blur(0)}
-  100%{top:15cqh;opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);filter:blur(0)}}
+  10%{opacity:1}
+  20%{top:52cqh;transform:translate(-50%,-50%) scale(1.45) rotate(-6deg);filter:blur(.6px)}
+  40%{top:26cqh;transform:translate(-46%,-50%) scale(1.1) rotate(5deg);filter:blur(0)}
+  55%{top:16cqh;transform:translate(-50%,-50%) scale(1) rotate(0)}
+  70%{top:14cqh;transform:translate(-56%,-50%) scale(.95) rotate(-6deg);opacity:1}
+  100%{top:-25cqh;opacity:0;transform:translate(20%,-50%) scale(.6) rotate(22deg)}}
 .bfi{position:absolute;inset:0;perspective:600px;animation:bob 5s ease-in-out infinite;
-  filter:drop-shadow(calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*2.6) rgba(70,40,30,.3))}
+  filter:drop-shadow(0 0 1px rgba(120,100,90,.35)) drop-shadow(calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*2.6) rgba(70,50,40,.3))}
 @keyframes bob{50%{transform:translateY(calc(var(--u)*-1.2)) rotate(1.5deg)}}
 .wing{position:absolute;top:0;height:100%;width:50%}
 .wing svg,.body{display:block;width:100%;height:100%;overflow:visible}
@@ -95,7 +98,7 @@ body{display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,se
 .scene{position:relative;min-height:100cqh;padding:calc(15cqh + var(--u)*20) 0 7cqh;scroll-snap-align:start;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;
   text-shadow:0 0 10px rgba(250,246,240,.95),0 0 22px rgba(250,246,240,.8)}
-.scene~.scene{padding-top:9cqh}
+.scene~.scene,.s1{padding-top:9cqh}
 .hint{position:absolute;left:0;right:0;bottom:4cqh;font-family:'Cinzel',serif;font-size:calc(var(--u)*2.6);letter-spacing:.3em;color:var(--bur);opacity:0;transition:opacity 1s 2.6s}
 .scene.in .hint{opacity:.8}
 .hint i{display:block;width:calc(var(--u)*3);height:calc(var(--u)*3);margin:calc(var(--u)*2) auto 0;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);animation:nudge 1.8s ease-in-out infinite}
@@ -116,6 +119,8 @@ body{display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,se
 
 .cz{font-family:'Cinzel Decorative','Cinzel',serif;color:var(--bur);font-size:calc(var(--u)*5.4);letter-spacing:.06em;line-height:1.2}
 .big{font-weight:300;font-size:calc(var(--u)*7.3);color:var(--grey);letter-spacing:.03em;line-height:1.25;margin:calc(var(--u)*1.5) 0}
+.s1 .cz{color:#7a1d31;font-size:calc(var(--u)*6)}
+.s1 .big{color:#5a1a28;font-weight:500}
 .s2 .cz{font-family:'Cinzel',serif;font-size:calc(var(--u)*4.4);letter-spacing:.18em;margin-right:-.18em}
 .names{position:relative;width:100%;height:calc(var(--u)*54);margin-top:calc(var(--u)*3)}
 .names .scr{position:absolute;color:#6b1f30;font-size:calc(var(--u)*22)}
@@ -184,11 +189,11 @@ body{display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,se
 <main class="stage" aria-label="Ftesë dasme: Lorik dhe Elma">
   <svg id="defs" aria-hidden="true">
     <defs>
-      <linearGradient id="wg" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#e6bcc3"/><stop offset=".45" stop-color="#f7e6e8"/><stop offset="1" stop-color="#eccfd4"/></linearGradient>
+      <linearGradient id="wg" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#f6f4f1"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#f1eeea"/></linearGradient>
       <radialGradient id="sheen" cx=".35" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d690"/><stop offset=".5" stop-color="#b98d3d"/><stop offset="1" stop-color="#7a5523"/></linearGradient>
-      <linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3a1c"/><stop offset="1" stop-color="#2f1c0e"/></linearGradient>
-      <linearGradient id="bodyg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2412"/><stop offset=".5" stop-color="#b89150"/><stop offset="1" stop-color="#3a2412"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e2ddd7"/><stop offset="1" stop-color="#c9c1b8"/></linearGradient>
+      <linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaf8"/><stop offset="1" stop-color="#ece8e3"/></linearGradient>
+      <linearGradient id="bodyg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4cdc5"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d4cdc5"/></linearGradient>
       <radialGradient id="rg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".4" stop-color="#000"/><stop offset=".6" stop-color="#fff"/></radialGradient>
       <mask id="mR" maskUnits="userSpaceOnUse" x="-10" y="-80" width="120" height="160"><rect x="-10" y="-80" width="120" height="160" fill="url(#rg)"/></mask>
       <clipPath id="cF"><path id="pF" d="M3 -6C16 -38 52 -64 90 -60C99 -52 97 -32 88 -16C72 -5 40 -1 3 -2Z"/></clipPath>
@@ -204,13 +209,13 @@ body{display:grid;place-items:center;font-family:'Cormorant Garamond',Georgia,se
   <div class="bf" id="bf"><div class="bfi">
     <div class="wing l"></div><div class="wing r"></div>
     <svg class="body" viewBox="-12 -70 24 140" aria-hidden="true">
-      <g fill="none" stroke="#3a2412" stroke-width=".7" stroke-linecap="round">
+      <g fill="none" stroke="#c4bbb1" stroke-width=".7" stroke-linecap="round">
         <path d="M-1 -17C-4 -32 -8 -44 -13 -51"/><path d="M1 -17C4 -32 8 -44 13 -51"/>
       </g>
-      <circle cx="-13" cy="-51" r="1.3" fill="#7a5523"/><circle cx="13" cy="-51" r="1.3" fill="#7a5523"/>
+      <circle cx="-13" cy="-51" r="1.3" fill="#cfc7bf"/><circle cx="13" cy="-51" r="1.3" fill="#cfc7bf"/>
       <ellipse cx="0" cy="20" rx="3" ry="23" fill="url(#bodyg)"/>
       <ellipse cx="0" cy="-4" rx="4.2" ry="9" fill="url(#bodyg)"/>
-      <circle cx="0" cy="-15" r="3.3" fill="#4a2f1a"/>
+      <circle cx="0" cy="-15" r="3.3" fill="#e6e1db"/>
     </svg>
   </div></div>
   <section class="scene s1" aria-label="Jeni përzemërsisht të ftuar">
@@ -309,7 +314,7 @@ function wing() {
       const pt = p.getPointAtLength(s), r = Math.hypot(pt.x, pt.y);
       if (r < 56) continue;
       const dx = c[0] - pt.x, dy = c[1] - pt.y, m = Math.hypot(dx, dy);
-      dots += `<circle cx="${(pt.x + dx / m * 3.6).toFixed(1)}" cy="${(pt.y + dy / m * 3.6).toFixed(1)}" r="${k === 'F' ? 1.25 : 1.4}" fill="#f6e9d6"/>`;
+      dots += `<circle cx="${(pt.x + dx / m * 3.6).toFixed(1)}" cy="${(pt.y + dy / m * 3.6).toFixed(1)}" r="${k === 'F' ? 1.25 : 1.4}" fill="#d9d2ca"/>`;
       outer.push(pt);
     }
     const n = k === 'F' ? 7 : 6;
@@ -324,7 +329,7 @@ function wing() {
   return `<svg viewBox="0 -70 100 140" aria-hidden="true">
     <path d="${H}" fill="url(#wg)"/>${band(H, 'cH')}<path d="${H}" fill="none" stroke="url(#gold)" stroke-width="1.6"/>
     <path d="${F}" fill="url(#wg)"/>
-    <g fill="none" stroke="#c39a4c" stroke-width=".8" opacity=".85">${veins}<path d="M6 -6C22 -24 38 -32 52 -30C46 -22 30 -12 6 -4"/></g>
+    <g fill="none" stroke="#d8d1c9" stroke-width=".8" opacity=".9">${veins}<path d="M6 -6C22 -24 38 -32 52 -30C46 -22 30 -12 6 -4"/></g>
     <path d="${F}" fill="url(#sheen)"/>${band(F, 'cF')}<path d="${F}" fill="none" stroke="url(#gold)" stroke-width="1.8"/>
     ${dots}</svg>`;
 }
@@ -373,7 +378,7 @@ function play() {
   at(750, () => { fL.classList.add('open'); fR.classList.add('open'); bf.classList.add('go', 'flying'); });
   at(2900, () => { env.classList.add('gone'); stage.classList.add('opened'); });
   at(3300, () => { revealing = true; reveal(); });
-  at(3900, () => bf.classList.remove('flying'));
+  at(7100, () => bf.classList.add('done'));
 }
 /* sparkles */
 {
